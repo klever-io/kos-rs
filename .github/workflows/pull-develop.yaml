@@ -31,13 +31,13 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           submodules: recursive
           persist-credentials: false
 
       - name: RustUp
-        uses: klever-io/kos-rs/.github/actions/rustup@develop
+        uses: $/.github/actions/rustup
         with:
           with_cache: true
 
@@ -59,13 +59,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           submodules: recursive
           persist-credentials: false
 
       - name: RustUp
-        uses: klever-io/kos-rs/.github/actions/rustup@develop
+        uses: $/.github/actions/rustup
         with:
           with_cache: true
 

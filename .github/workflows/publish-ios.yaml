@@ -10,7 +10,7 @@ jobs:
     env:
       TERM: xterm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           submodules: recursive
           fetch-depth: 0
@@ -25,7 +25,7 @@ jobs:
         run: |
           swift package compute-checksum packages/kos-mobile/ios/XCFrameworks/KOSMobile.xcframework.zip > checksum.txt
       - name: Upload checksum
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: checksum
           path: checksum.txt
@@ -45,12 +45,12 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.git_pass }}
     steps:
       - name: Checkout kos-rs-xcframework
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: klever-io/kos-rs-xcframework
           token: ${{ secrets.git_pass }}
       - name: Download checksum
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: checksum
           path: .

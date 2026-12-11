@@ -20,14 +20,14 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
 
       - name: RustUp
-        uses: klever-io/kos-rs/.github/actions/rustup@develop
+        uses: $/.github/actions/rustup
         with:
           with_cache: true
 

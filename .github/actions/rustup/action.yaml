@@ -10,7 +10,7 @@ runs:
   using: "composite"
   steps:
     - name: Setup cmake
-      uses: lukka/get-cmake@latest
+      uses: lukka/get-cmake@v4.5.1
       with:
         useLocalCache: true
         useCloudCache: true

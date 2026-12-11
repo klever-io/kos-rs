@@ -12,11 +12,11 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3 # Uploads repository content to the runner
+      - uses: actions/checkout@v3.7.0
         with:
           repository: "klever-io/kos-rs"
           persist-credentials: false
 
-      - uses: actions/labeler@v4
+      - uses: actions/labeler@v4.3.0
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"

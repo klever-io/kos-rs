@@ -11,7 +11,7 @@ jobs:
       TERM: xterm
       GITHUB_TOKEN: ${{ secrets.git_pass }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           submodules: recursive
           fetch-depth: 0
