@@ -70,13 +70,15 @@ jobs:
           git commit -m "Update package.swift"
           git push origin main
       - name: Create Release
+        env:
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
         run: |
           brew install jq
           TAG_NAME=${GITHUB_REF#refs/tags/}
           TAG_NAME=${TAG_NAME#v}
-          RELEASE_NAME="${{ github.event.release.name }}"
-          RELEASE_BODY="${{ github.event.release.body }}"
           PRERELEASE=${{ github.event.release.prerelease }} 
+          ESCAPED_NAME=$(printf '%s' "${RELEASE_NAME}" | jq -Rsa .)
           ESCAPED_BODY=$(echo "${RELEASE_BODY}" | jq -Rsa .)
           curl -f -X POST \
             -H "Authorization: token $GITHUB_TOKEN" \
@@ -84,7 +86,7 @@ jobs:
             -d '{
             "tag_name": "'"${TAG_NAME}"'",
             "target_commitish": "main",
-            "name": "'"${RELEASE_NAME}"'",
+            "name": '"${ESCAPED_NAME}"',
             "body": '"${ESCAPED_BODY}"',
             "draft": false,
             "prerelease": '"${PRERELEASE}"'
