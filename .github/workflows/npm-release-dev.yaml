@@ -3,6 +3,9 @@ name: KOS-RS NPM Dev Release
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -16,6 +19,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
 
       - name: RustUp
         uses: klever-io/kos-rs/.github/actions/rustup@develop

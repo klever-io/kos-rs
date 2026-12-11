@@ -10,6 +10,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: read
+
 jobs:
   publish-npm:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && !github.event.release.prerelease)
@@ -44,6 +47,7 @@ jobs:
           ref: ${{ steps.resolve_ref.outputs.ref }}
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
 
       - name: RustUp
         uses: klever-io/kos-rs/.github/actions/rustup@develop

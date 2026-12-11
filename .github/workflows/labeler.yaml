@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v3 # Uploads repository content to the runner
         with:
           repository: "klever-io/kos-rs"
+          persist-credentials: false
 
       - uses: actions/labeler@v4
         with:

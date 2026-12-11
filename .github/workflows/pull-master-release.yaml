@@ -24,6 +24,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
 
       - name: RustUp
         uses: klever-io/kos-rs/.github/actions/rustup@develop

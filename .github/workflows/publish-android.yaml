@@ -2,6 +2,8 @@ name: Publish Android
 on:
   release:
     types: [ published ]
+permissions:
+  contents: read
 jobs:
   publish-package:
     runs-on: [ "macos-14" ]
@@ -13,6 +15,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
       - name: Build and Test Android
         run: |
           brew install protobuf
