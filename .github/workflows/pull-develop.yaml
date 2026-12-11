@@ -19,6 +19,9 @@ on:
       - '.github/**'
       - 'packages/kos-go/kos_mobile/lib/**'
 
+permissions:
+  contents: read
+
 jobs:
   format:
     runs-on: ubuntu-latest
@@ -28,12 +31,13 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           submodules: recursive
+          persist-credentials: false
 
       - name: RustUp
-        uses: klever-io/kos-rs/.github/actions/rustup@develop
+        uses: $/.github/actions/rustup
         with:
           with_cache: true
 
@@ -55,12 +59,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           submodules: recursive
+          persist-credentials: false
 
       - name: RustUp
-        uses: klever-io/kos-rs/.github/actions/rustup@develop
+        uses: $/.github/actions/rustup
         with:
           with_cache: true
 

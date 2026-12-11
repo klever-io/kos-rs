@@ -2,6 +2,8 @@ name: Publish Android
 on:
   release:
     types: [ published ]
+permissions:
+  contents: read
 jobs:
   publish-package:
     runs-on: [ "macos-14" ]
@@ -9,10 +11,11 @@ jobs:
       TERM: xterm
       GITHUB_TOKEN: ${{ secrets.git_pass }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
       - name: Build and Test Android
         run: |
           brew install protobuf

@@ -101,6 +101,15 @@ kos-rs = "0.1"
   for both iOS (Swift) and Android (Kotlin).
 - `packages/kos-hardware/`: Package responsible for integrating kos functionality with C
 
+### CI workflows
+
+The actions used in `.github/workflows/`, including the ones they call, are recorded in `.github/workflows/actions.lock`,
+GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).
+After changing a `uses:` line in a workflow or in `.github/actions/`, install the extension once with
+`gh extension install github/gh-actions-lock`, then
+[run `gh actions-lock`](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
+at the repository root and commit the updated lockfile.
+
 ---
 
 ## Apps powered by kos-rs
