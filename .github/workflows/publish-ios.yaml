@@ -28,13 +28,16 @@ jobs:
         with:
           name: checksum
           path: checksum.txt
+      # Upload with the preinstalled gh CLI and the job's scoped GITHUB_TOKEN:
+      # no third-party action code runs here and the git_pass PAT is not exposed.
       - name: Upload Release Asset
-        uses: softprops/action-gh-release@v1
         env:
-          GITHUB_TOKEN: ${{ secrets.git_pass }}
-        with:
-          name: ${{ github.event.release.name }}
-          files: ./packages/kos-mobile/ios/XCFrameworks/KOSMobile.xcframework.zip
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG_NAME" \
+            ./packages/kos-mobile/ios/XCFrameworks/KOSMobile.xcframework.zip \
+            --repo "$GITHUB_REPOSITORY" --clobber
 
   create-ios-release:
     needs: upload-xcframework
@@ -69,24 +72,24 @@ jobs:
           git add -f Package.swift
           git commit -m "Update package.swift"
           git push origin main
+      # Release fields arrive via env (never interpolated into the script) and
+      # the JSON payload is built by jq, so release text cannot inject shell or JSON.
       - name: Create Release
+        env:
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
-          brew install jq
           TAG_NAME=${GITHUB_REF#refs/tags/}
           TAG_NAME=${TAG_NAME#v}
-          RELEASE_NAME="${{ github.event.release.name }}"
-          RELEASE_BODY="${{ github.event.release.body }}"
-          PRERELEASE=${{ github.event.release.prerelease }} 
-          ESCAPED_BODY=$(echo "${RELEASE_BODY}" | jq -Rsa .)
-          curl -f -X POST \
+          jq -n \
+            --arg tag "$TAG_NAME" \
+            --arg name "$RELEASE_NAME" \
+            --arg body "$RELEASE_BODY" \
+            --argjson prerelease "$PRERELEASE" \
+            '{tag_name: $tag, target_commitish: "main", name: $name, body: $body, draft: false, prerelease: $prerelease}' \
+          | curl -f -X POST \
             -H "Authorization: token $GITHUB_TOKEN" \
             -H "Content-Type: application/json" \
-            -d '{
-            "tag_name": "'"${TAG_NAME}"'",
-            "target_commitish": "main",
-            "name": "'"${RELEASE_NAME}"'",
-            "body": '"${ESCAPED_BODY}"',
-            "draft": false,
-            "prerelease": '"${PRERELEASE}"'
-          }' \
-          https://api.github.com/repos/klever-io/kos-rs-xcframework/releases
+            --data-binary @- \
+            https://api.github.com/repos/klever-io/kos-rs-xcframework/releases
